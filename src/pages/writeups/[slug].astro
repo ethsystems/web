@@ -92,16 +92,21 @@ const postSchema = blogPostingSchema({
   <script>
     // Animated figures are inlined by src/plugins/remark-inline-animated-svg.ts.
     // Each one waits until half of it is on screen, then plays once.
+    // In a .figure-scroll box the box is watched instead: on phones the SVG
+    // is wider than the box, so half of the SVG can never be on screen.
+    const figures = new Map();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        e.target.classList.add('in-view');
+        figures.get(e.target).classList.add('in-view');
         io.unobserve(e.target);
       }
     }, { threshold: 0.5 });
     document.querySelectorAll('.post-prose svg.anim').forEach((svg) => {
       svg.classList.add('armed');
-      io.observe(svg);
+      const target = svg.closest('.figure-scroll') ?? svg;
+      figures.set(target, svg);
+      io.observe(target);
     });
   </script>
 
