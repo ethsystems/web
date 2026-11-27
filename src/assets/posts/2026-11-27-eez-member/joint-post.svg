@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 564" width="760" height="564" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img">
+<title>One EEZ post carries both ledger root updates, so both roots move or neither does</title>
+<style>
+.n{fill:#0A0A0A;font-size:14px;font-weight:600}
+.m{fill:#5A5347;font-size:12px}
+.t{fill:#5A5347;font-size:12px;font-weight:600;letter-spacing:1.5px}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#0A0A0A"/>
+  </marker>
+  <marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#D2462A"/>
+  </marker>
+</defs>
+
+<!-- the two legs of Bank A's FX trade -->
+<rect x="40" y="20" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="165" y="44" text-anchor="middle" class="n">EUR ledger leg</text>
+<text x="165" y="62" text-anchor="middle" class="m">Bank C pays EUR to Bank A</text>
+<rect x="470" y="20" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="595" y="44" text-anchor="middle" class="n">GBP ledger leg</text>
+<text x="595" y="62" text-anchor="middle" class="m">Bank A pays GBP to Bank C</text>
+<path d="M290 48 L470 48" fill="none" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="380" y="40" text-anchor="middle" class="m">one match ID binds both legs</text>
+
+<!-- each ledger's batch -->
+<path d="M165 76 L165 116" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M595 76 L595 116" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="40" y="116" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="165" y="140" text-anchor="middle" class="n">EUR ledger batch</text>
+<text x="165" y="158" text-anchor="middle" class="m">proved by the EUR sequencer</text>
+<rect x="470" y="116" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="595" y="140" text-anchor="middle" class="n">GBP ledger batch</text>
+<text x="595" y="158" text-anchor="middle" class="m">proved by the GBP sequencer</text>
+
+<!-- the one EEZ post -->
+<rect x="20" y="212" width="720" height="236" rx="6" fill="none" stroke="#133E87" stroke-width="1.4"/>
+<text x="40" y="236" class="t" style="fill:#133E87">ONE EEZ POST</text>
+
+<path d="M165 172 L165 256" fill="none" stroke="#D2462A" stroke-width="1.4" marker-end="url(#v)"/>
+<text x="175" y="196" class="m">batch proof</text>
+<path d="M595 172 L595 256" fill="none" stroke="#D2462A" stroke-width="1.4" marker-end="url(#v)"/>
+<text x="605" y="196" class="m">batch proof</text>
+
+<rect x="40" y="256" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="165" y="280" text-anchor="middle" class="n">EUR ledger proof adapter</text>
+<text x="165" y="298" text-anchor="middle" class="m">checks the EUR batch proof</text>
+<rect x="470" y="256" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="595" y="280" text-anchor="middle" class="n">GBP ledger proof adapter</text>
+<text x="595" y="298" text-anchor="middle" class="m">checks the GBP batch proof</text>
+
+<path d="M165 312 L165 352" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M595 312 L595 352" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="40" y="352" width="680" height="76" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="380" y="377" text-anchor="middle" class="n">One execution entry</text>
+<text x="380" y="397" text-anchor="middle" class="m">EUR ledger root update and withdraw call</text>
+<text x="380" y="414" text-anchor="middle" class="m">GBP ledger root update and withdraw call</text>
+
+<!-- outcomes -->
+<path d="M380 428 L380 466 L165 466 L165 488" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M380 428 L380 466 L595 466 L595 488" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="40" y="488" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="165" y="512" text-anchor="middle" class="n">Both proofs verify</text>
+<text x="165" y="530" text-anchor="middle" class="m">both roots move in one transaction</text>
+<rect x="470" y="488" width="250" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="595" y="512" text-anchor="middle" class="n">Either proof fails</text>
+<text x="595" y="530" text-anchor="middle" class="m">the post reverts and both roots stay</text>
+</svg>

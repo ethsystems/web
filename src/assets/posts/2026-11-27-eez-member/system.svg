@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 684" width="760" height="684" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img">
+<title>The EUR ledger's parties work off Ethereum; one batch proof per EEZ post crosses to Ethereum</title>
+<style>
+.n{fill:#0A0A0A;font-size:14px;font-weight:600}
+.m{fill:#5A5347;font-size:12px}
+.t{fill:#5A5347;font-size:12px;font-weight:600;letter-spacing:1.5px}
+.b{fill:#133E87}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#0A0A0A"/>
+  </marker>
+  <marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#D2462A"/>
+  </marker>
+</defs>
+
+<!-- off Ethereum: the EUR ledger -->
+<text x="20" y="20" class="t">EUR LEDGER, OFF ETHEREUM</text>
+
+<rect x="20" y="36" width="210" height="56" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="125" y="60" text-anchor="middle" class="n">Asset agents</text>
+<text x="125" y="78" text-anchor="middle" class="m">one for EUR and one for T-bills</text>
+
+<rect x="270" y="36" width="470" height="56" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="505" y="60" text-anchor="middle" class="n">Committee</text>
+<text x="505" y="78" text-anchor="middle" class="m">regulator, members' nominee, independent party</text>
+
+<rect x="520" y="136" width="220" height="56" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="630" y="160" text-anchor="middle" class="n">Price source</text>
+<text x="630" y="178" text-anchor="middle" class="m">signs collateral prices</text>
+
+<rect x="20" y="228" width="210" height="80" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="125" y="264" text-anchor="middle" class="n">Sequencer</text>
+<text x="125" y="282" text-anchor="middle" class="m">orders legs and proves each batch</text>
+
+<!-- the banks, as one group -->
+<rect x="294" y="228" width="446" height="80" rx="6" fill="none" stroke="#5A5347" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="306" y="240" width="130" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="371" y="264" text-anchor="middle" class="n">Bank A</text>
+<text x="371" y="282" text-anchor="middle" class="m">proves its own legs</text>
+<rect x="452" y="240" width="130" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="517" y="264" text-anchor="middle" class="n">Bank B</text>
+<text x="517" y="282" text-anchor="middle" class="m">proves its own legs</text>
+<rect x="598" y="240" width="130" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="663" y="264" text-anchor="middle" class="n">Bank C</text>
+<text x="663" y="282" text-anchor="middle" class="m">proves its own legs</text>
+
+<!-- batch data bus: sequencer to asset agents, committee and banks -->
+<path d="M125 228 L125 92" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M125 116 L505 116 L505 92" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M444 116 L444 228" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="232" y="108" text-anchor="middle" class="m">batch data</text>
+
+<!-- legs: banks to sequencer -->
+<path d="M294 268 L230 268" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="262" y="260" text-anchor="middle" class="m">legs</text>
+
+<!-- prices: price source to banks -->
+<path d="M630 192 L630 228" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="640" y="214" class="m">prices</text>
+
+<!-- off Ethereum: the GBP ledger -->
+<rect x="500" y="344" width="240" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="620" y="368" text-anchor="middle" class="n">GBP ledger</text>
+<text x="620" y="386" text-anchor="middle" class="m">same design under another regulator</text>
+
+<!-- EEZ boundary -->
+<path d="M20 432 L740 432" fill="none" stroke="#133E87" stroke-width="1.4"/>
+<text x="20" y="424" class="t b">EEZ BOUNDARY</text>
+
+<!-- on Ethereum -->
+<text x="20" y="460" class="t">ON ETHEREUM</text>
+<rect x="20" y="472" width="720" height="112" rx="6" fill="none" stroke="#133E87" stroke-width="1.4"/>
+<text x="36" y="492" class="t b">EEZ</text>
+
+<rect x="36" y="504" width="336" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="204" y="528" text-anchor="middle" class="n">EUR ledger</text>
+<text x="204" y="546" text-anchor="middle" class="m">policy contract, proof adapter, root</text>
+
+<rect x="388" y="504" width="336" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="556" y="528" text-anchor="middle" class="n">GBP ledger</text>
+<text x="556" y="546" text-anchor="middle" class="m">policy contract, proof adapter, root</text>
+
+<rect x="20" y="608" width="350" height="56" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="195" y="632" text-anchor="middle" class="n">EEZ upgrade control</text>
+<text x="195" y="650" text-anchor="middle" class="m">can replace EEZ's contracts</text>
+
+<rect x="390" y="608" width="350" height="56" rx="6" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="565" y="632" text-anchor="middle" class="n">Token issuer</text>
+<text x="565" y="650" text-anchor="middle" class="m">can freeze the pooled balance</text>
+
+<!-- crossing arrows: the only lines that cross the boundary -->
+<path d="M165 308 L165 504" fill="none" stroke="#D2462A" stroke-width="1.4" marker-end="url(#v)"/>
+<text x="157" y="372" text-anchor="end" class="m">one batch proof per post</text>
+
+<path d="M340 308 L340 504" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="330" y="328" text-anchor="end" class="m">deposits and withdrawals</text>
+
+<path d="M620 400 L620 504" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="630" y="420" class="m">batch proofs</text>
+</svg>

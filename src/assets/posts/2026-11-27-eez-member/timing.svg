@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img">
+<title>Timeline, not to scale: Bank A and Bank C prove their legs, which fixes the terms; each ledger's sequencer proves its batch; Ethereum includes the joint post in one block and later finalizes it. The validity window runs from the legs' anchor until it closes, and Bank C can hold back its proven leg until then.</title>
+<style>
+.n{fill:#0A0A0A;font-size:14px;font-weight:600}
+.m{fill:#5A5347;font-size:12px}
+</style>
+
+<text x="740" y="20" text-anchor="end" class="m">time runs left to right, not to scale</text>
+
+<!-- lane 1: banks prove (plain) -->
+<text x="20" y="48" class="n">Bank A and Bank C prove their legs</text>
+<rect x="60" y="58" width="150" height="20" rx="3" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4"/>
+<path d="M210 52 L210 84" fill="none" stroke="#D2462A" stroke-width="2.4"/>
+<text x="218" y="72" fill="#0A0A0A" font-size="12" font-weight="600">terms fixed</text>
+
+<!-- lane 2: sequencers prove (shaded), then wrap -->
+<text x="20" y="116" class="n">Each ledger's sequencer proves its batch</text>
+<rect x="210" y="126" width="100" height="20" rx="3" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<rect x="310" y="132" width="18" height="8" fill="#ECE8DA" stroke="#0A0A0A" stroke-width="1.4"/>
+<text x="336" y="140" class="m">wrap</text>
+
+<!-- lane 3: Ethereum (navy) -->
+<text x="20" y="184" class="n" style="fill:#133E87">Ethereum</text>
+<path d="M380 194 L380 216" fill="none" stroke="#133E87" stroke-width="2.4"/>
+<text x="388" y="209" class="m">joint post included in one block</text>
+<path d="M720 194 L720 216" fill="none" stroke="#133E87" stroke-width="2.4"/>
+<text x="712" y="209" text-anchor="end" class="m">block final</text>
+
+<!-- validity window: from the anchor, which precedes proving, until it closes -->
+<rect x="20" y="240" width="600" height="56" rx="6" fill="#FBF9F1" stroke="#0A0A0A" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="320" y="264" text-anchor="middle" class="n">validity window of both legs</text>
+<text x="320" y="282" text-anchor="middle" class="m">Bank C can hold back its proven leg until it closes</text>
+<text x="20" y="318" class="m">anchor</text>
+<text x="620" y="318" text-anchor="end" class="m">window closes</text>
+</svg>
