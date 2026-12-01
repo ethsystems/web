@@ -80,6 +80,26 @@
     "category": "Blockchain Architecture"
   },
   {
+    "term": "Mempool",
+    "definition": "The set of signed transactions a node holds before they are included in a block. The public mempool is gossiped between nodes, so pending transactions are visible to anyone running one.",
+    "category": "Blockchain Architecture"
+  },
+  {
+    "term": "Block Builder",
+    "definition": "Entity that orders transactions into an execution payload and bids for a proposer to publish it. Under ePBS ([EIP-7732](https://eips.ethereum.org/EIPS/eip-7732)) builders are staked in-protocol participants.",
+    "category": "Blockchain Architecture"
+  },
+  {
+    "term": "MEV (Maximal Extractable Value)",
+    "definition": "Value a block builder or searcher can capture by including, excluding or reordering transactions, for example by front-running or sandwiching a pending trade.",
+    "category": "Blockchain Architecture"
+  },
+  {
+    "term": "Private Relay",
+    "definition": "Endpoint that accepts signed transactions and forwards them to selected block builders instead of the public mempool. It hides pending transactions from public observers, not from the relay or the builders.",
+    "category": "Blockchain Architecture"
+  },
+  {
     "term": "Paymaster",
     "definition": "ERC-4337 entity that defines how gas fees for user operations are paid or sponsored. It allows us to implement controlled gasless flows or internal fee routing.",
     "category": "Blockchain Architecture"
@@ -140,6 +160,11 @@
     "category": "Institutional/TradFi Terms"
   },
   {
+    "term": "RTGS (Real-Time Gross Settlement)",
+    "definition": "Central bank payment system in which banks settle payments with each other one at a time, as they arrive, in central bank money (e.g., Fedwire in the US, T2 in the euro area)",
+    "category": "Institutional/TradFi Terms"
+  },
+  {
     "term": "ERC-3643",
     "definition": "Ethereum standard for permissioned tokenized securities with built-in compliance framework",
     "category": "Standards & Protocols",
@@ -174,6 +199,18 @@
     "definition": "Fork Choice Inclusion Lists (FOCIL) standard for censorship resistance through committee-enforced transaction inclusion",
     "category": "Standards & Protocols",
     "href": "https://eips.ethereum.org/EIPS/eip-7805"
+  },
+  {
+    "term": "EIP-7732",
+    "definition": "Enshrined Proposer-Builder Separation (ePBS). The proposer commits to a builder's signed bid in the beacon block, and the builder reveals the payload afterwards. Scheduled for the Glamsterdam upgrade.",
+    "category": "Standards & Protocols",
+    "href": "https://eips.ethereum.org/EIPS/eip-7732"
+  },
+  {
+    "term": "EIP-8184",
+    "definition": "LUCID, a Draft proposal for an encrypted mempool on Ethereum. Sealed transactions are committed in a block before their decryption keys are released.",
+    "category": "Standards & Protocols",
+    "href": "https://eips.ethereum.org/EIPS/eip-8184"
   },
   {
     "term": "EIP-7701",
@@ -231,6 +268,11 @@
     "category": "Privacy Technologies"
   },
   {
+    "term": "Encrypted Mempool",
+    "definition": "Mempool in which transactions stay encrypted until their ordering is committed. A threshold committee, or another key publisher, releases the decryption key afterwards.",
+    "category": "Privacy Technologies"
+  },
+  {
     "term": "Confidential Contract",
     "definition": "Smart contract that operates on encrypted state while maintaining verifiability",
     "category": "Privacy Technologies"
@@ -251,7 +293,7 @@
     "category": "Privacy Technologies"
   },
   {
-    "term": "MPC (multi-party computation)",
+    "term": "MPC (Multi-Party Computation)",
     "definition": "Cryptographic technique for joint computation without revealing inputs",
     "category": "Privacy Technologies"
   },

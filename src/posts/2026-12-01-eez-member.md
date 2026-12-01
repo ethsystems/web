@@ -2,9 +2,9 @@
 layout: post
 title: "Confidential Interbank Settlement in the Ethereum Economic Zone"
 description: "Two confidential bank ledgers, each under its own regulator, settle an FX trade in one Ethereum transaction through the Ethereum Economic Zone."
-date: 2026-11-27 12:00:00 +0100
+date: 2026-12-01 12:00:00 +0100
 author: "Aaryamann"
-image: ../assets/posts/2026-11-27-eez-member/hero.png
+image: ../assets/posts/2026-12-01-eez-member/hero.png
 published: false
 tags:
   - eez
@@ -34,7 +34,7 @@ We ran the starter kit end to end with real proofs. The [specification and code]
 
 On each ledger, the banks [prove their own payments](https://dev.risczero.com/api/zkvm/), and the other parties in [Figure 1](#figure-1) batch and oversee them. In Bank A's [draw](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#65-draw), Bank B proves a leg that pays EUR 10,000,000 to Bank A, and Bank A proves a leg that [pledges its T-bills](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#411-credit-line) to Bank B as collateral. The two legs form a match. A sequencer puts the match in a [batch](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#62-batching) and sends one proof for the whole batch to EEZ.
 
-<a id="figure-1"></a>![The EUR ledger off Ethereum: Banks A, B and C each prove their own legs and send them to a sequencer, which proves each batch. Asset agents for EUR and the T-bills, a committee of the regulator, a nominee of the banks and an independent party, and a price source work beside them. Below the EEZ line on Ethereum, EEZ holds an entry for the EUR ledger and one for the GBP ledger. One batch proof per post crosses to EEZ. The banks deposit and withdraw tokens there. EEZ upgrade control and the token issuer are shaded, as parties the banks depend on.](../assets/posts/2026-11-27-eez-member/system.svg)
+<a id="figure-1"></a>![The EUR ledger off Ethereum: Banks A, B and C each prove their own legs and send them to a sequencer, which proves each batch. Asset agents for EUR and the T-bills, a committee of the regulator, a nominee of the banks and an independent party, and a price source work beside them. Below the EEZ line on Ethereum, EEZ holds an entry for the EUR ledger and one for the GBP ledger. One batch proof per post crosses to EEZ. The banks deposit and withdraw tokens there. EEZ upgrade control and the token issuer are shaded, as parties the banks depend on.](../assets/posts/2026-12-01-eez-member/system.svg)
 *Figure 1: The parties of the EUR ledger, and its entry in EEZ. Shaded boxes are parties the banks depend on.*
 
 The draw works as a pledge. Bank A's T-bills stay locked until Bank A pays back the loan. At 2.50% for four hours, on the 360-day basis that EUR money markets use, the repayment is EUR 10,000,116, [fixed at the draw](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#411-credit-line). If Bank A has not repaid by the four-hour deadline, Bank B [claims the T-bills](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#66-repay-and-claim) after a 30-minute grace period, with no action or key from Bank A.
@@ -75,7 +75,7 @@ The starter kit's EEZ posts [carry no calls](https://github.com/ethsystems/pocs/
 
 Bank A's FX trade with Bank C settles on both ledgers at once, in [one EEZ post](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/README.md#cross-zone-extension) that carries a batch from each ([Figure 2](#figure-2)). EEZ checks the two batch proofs and updates both ledgers in the same transaction. If either proof fails, the transaction reverts and neither ledger changes. The two ledgers share no joint settlement contract and no sequencer, and Bank A's GBP still reaches Bank C only together with Bank C's EUR. Neither bank carries principal risk on the trade.
 
-<a id="figure-2"></a>![Bank A's FX trade as one EEZ post. The EUR ledger leg, in which Bank C pays EUR to Bank A, and the GBP ledger leg, in which Bank A pays GBP to Bank C, share one match ID. Each goes into its ledger's batch, proved by that ledger's sequencer. Inside one EEZ post, each ledger's proof adapter checks its batch proof, and one execution entry carries both root updates and both withdraw calls. If both proofs verify, both roots move in one transaction. If either fails, the post reverts and both roots stay.](../assets/posts/2026-11-27-eez-member/joint-post.svg)
+<a id="figure-2"></a>![Bank A's FX trade as one EEZ post. The EUR ledger leg, in which Bank C pays EUR to Bank A, and the GBP ledger leg, in which Bank A pays GBP to Bank C, share one match ID. Each goes into its ledger's batch, proved by that ledger's sequencer. Inside one EEZ post, each ledger's proof adapter checks its batch proof, and one execution entry carries both root updates and both withdraw calls. If both proofs verify, both roots move in one transaction. If either fails, the post reverts and both roots stay.](../assets/posts/2026-12-01-eez-member/joint-post.svg)
 *Figure 2: Bank A's FX trade in one EEZ post.*
 
 The two ledgers run separately. Each is its own deployment of the design, with its own committee, asset agents and choice of proof adapter. In our example the GBP ledger has a different regulator from the EUR ledger, and the settlement works the same way when one regulator oversees both. Banks A and C take part in both.
@@ -132,7 +132,7 @@ The asset agent decides which rules each asset's payments may use, including the
 
 Bank A's FX trade carries no principal risk, because Bank A delivers GBP only in the post that also gives it EUR. The risk that stays is timing. Bank C can hold back its proven leg until the leg's [validity window](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#412-time) closes, so Bank A may not learn until then whether its GBP will become the EUR it needs for the repay. Figure 3 shows the steps from proving to finality.
 
-<a id="figure-3"></a>![Timeline of Bank A's FX trade, not to scale. Bank A and Bank C prove their legs, which fixes the terms. Each ledger's sequencer then proves its batch, and Ethereum includes the joint post in one block and later finalizes it. Below, the validity window of both legs runs from their anchor until it closes, and Bank C can hold back its proven leg until then.](../assets/posts/2026-11-27-eez-member/timing.svg)
+<a id="figure-3"></a>![Timeline of Bank A's FX trade, not to scale. Bank A and Bank C prove their legs, which fixes the terms. Each ledger's sequencer then proves its batch, and Ethereum includes the joint post in one block and later finalizes it. Below, the validity window of both legs runs from their anchor until it closes, and Bank C can hold back its proven leg until then.](../assets/posts/2026-12-01-eez-member/timing.svg)
 *Figure 3: Bank A's FX trade from proving to finality. Shaded boxes are parties the banks depend on.*
 
 The trade can also fail without any act of Bank C. The EUR or GBP asset agent can turn the swap rule off before the banks prove their legs. Bank A then still owes EUR 10,000,116 by the deadline, and EUR it already holds on the EUR ledger can pay it. Fresh EUR takes longer: a deposit [waits in the inbox for the forced-inclusion delay](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#413-inbox), and Bank A then has to [shield it](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#64-shield) before it can repay.
@@ -151,7 +151,7 @@ The asset agent of a loan's cash asset can [likely work out the loan's rate and 
 
 The regulator reads a bank's payments for the days named in [a grant](https://github.com/ethsystems/pocs/blob/master/pocs/private-repo/eez-member/SPEC.md#415-disclosure) ([Figure 4](#figure-4)). Each bank splits the key for each day's payments among the three committee parties, so no one party can open a day alone. A second committee party approves the regulator's grant and, after each named day, sends the share the regulator lacks.
 
-<a id="figure-4"></a>![Selective disclosure for Bank A. Bank A draws three seeds. The regulator holds seeds 2 and 3, the members' nominee holds seeds 1 and 3, and the independent party holds seeds 1 and 2. Under a grant for Bank A and named days, the regulator signs the grant, a second party approves it, and after each named day that party sends the share the regulator lacks. The regulator then holds that day's key and opens Bank A's legs for the named days.](../assets/posts/2026-11-27-eez-member/disclosure.svg)
+<a id="figure-4"></a>![Selective disclosure for Bank A. Bank A draws three seeds. The regulator holds seeds 2 and 3, the members' nominee holds seeds 1 and 3, and the independent party holds seeds 1 and 2. Under a grant for Bank A and named days, the regulator signs the grant, a second party approves it, and after each named day that party sends the share the regulator lacks. The regulator then holds that day's key and opens Bank A's legs for the named days.](../assets/posts/2026-12-01-eez-member/disclosure.svg)
 *Figure 4: Selective disclosure of Bank A's payments for named days. Shaded boxes are parties the banks depend on.*
 
 ## Trust model
