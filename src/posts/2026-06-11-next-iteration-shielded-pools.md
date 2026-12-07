@@ -29,7 +29,7 @@ Shielded pools already settle billions of dollars in transaction volume. The ope
 
 3. **The wallet carries more than you would think, and users feel it.** Open an app you have not touched in a few weeks and it has to pull every recent note and try to decrypt each one before it can show a balance, because nothing on the outside says which notes are yours. On a busy pool that is minutes of waiting. And each time the wallet reads from the chain to build a spend, it does so through some provider that sees your address and your requests.
 
-4. **The proof itself is not post-quantum.** Many shielded pools prove spends with Groth16, whose proofs are small and cheap for Ethereum to verify but vulnerable to a large quantum computer, which would compromise the soundness of every spend. The fix is a post-quantum proof system. These tend to be heavier, and that weight lands on the user's device, the same one already doing all that scanning.
+4. **The proof itself is not post-quantum.** Many shielded pools prove spends with Groth16, whose proofs are small and cheap for Ethereum to verify. Groth16 rests on a pairing-friendly curve. A classical attack on that curve, or a quantum computer, would let an attacker forge spends from then on. The fix is a post-quantum proof system. These tend to be heavier, and that weight lands on the user's device, the same one already doing all that scanning.
 
 No design solves all of these at once. Our prototype tries to solve two: the on-chain state, and the private read.
 
