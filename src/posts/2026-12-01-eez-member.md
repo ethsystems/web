@@ -5,7 +5,7 @@ description: "Two confidential bank ledgers, each under its own regulator, settl
 date: 2026-12-01 12:00:00 +0100
 author: "Aaryamann"
 image: ../assets/posts/2026-12-01-eez-member/hero.png
-published: false
+published: true
 tags:
   - eez
   - interbank
