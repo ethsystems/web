@@ -17,6 +17,7 @@
     "astro": "astro",
     "check": "astro check",
     "lint:refs": "node scripts/validate-content-refs.mjs --strict",
+    "indexnow": "node scripts/indexnow.mjs",
     "test": "vitest run"
   },
   "devDependencies": {
